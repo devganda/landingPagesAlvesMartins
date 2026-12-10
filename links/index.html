@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alves & Martins | Links</title>
+    <meta name="description" content="Fale com a Alves & Martins Advogados e acesse nossos conteúdos.">
+    <meta name="theme-color" content="#00022B">
+    <link rel="shortcut icon" type="image/svg+xml" href="../assets/image/logo-topo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        /* mesmos tokens da página trabalhista */
+        :root {
+            --navy-900: #00022B;
+            --gold: #c4A140;
+            --gold-soft: #e3c878;
+            --gold-deep: #8f7326;
+            --ink: #eef0fb;
+            --ink-dim: #a9aed0;
+            --glass: rgba(255, 255, 255, .055);
+            --glass-border: rgba(255, 255, 255, .12);
+            --green: #25d366;
+            --green-deep: #128c4a;
+            --ease: cubic-bezier(.22, 1, .36, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100svh; background: var(--navy-900); color: var(--ink);
+            font-family: 'Inter', system-ui, sans-serif; line-height: 1.5; overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration: none; }
+
+        /* fundo: orbes + grade, igual ao hero da trabalhista */
+        .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); }
+        .orb.a { width: 420px; height: 420px; background: radial-gradient(circle, #2330c9, transparent 70%); top: -140px; left: -160px; opacity: .55; }
+        .orb.b { width: 380px; height: 380px; background: radial-gradient(circle, rgba(196, 161, 64, .7), transparent 70%); bottom: -140px; right: -100px; opacity: .35; }
+        .orb.c { width: 320px; height: 320px; background: radial-gradient(circle, #5a2be0, transparent 70%); top: 35%; right: -160px; opacity: .3; }
+        .grid-lines {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+        }
+
+        .page {
+            position: relative; z-index: 1; width: min(460px, 100% - 32px); margin-inline: auto;
+            min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 44px 0 28px;
+        }
+        .logo { width: 190px; margin-bottom: 30px; }
+
+        h1 { font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(1.9rem, 7vw, 2.4rem); line-height: 1.1; letter-spacing: -.015em; text-align: center; margin: 18px 0 8px; }
+        h1 em {
+            font-style: italic; background: linear-gradient(100deg, var(--gold-soft), var(--gold) 55%, var(--gold-deep));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        .sub { color: var(--ink-dim); text-align: center; margin-bottom: 34px; }
+
+        .links { width: 100%; display: grid; gap: 16px; }
+        .link {
+            --mx: 50%; --my: 50%;
+            position: relative; display: flex; align-items: center; gap: 16px;
+            padding: 18px 20px; border-radius: 22px; overflow: hidden; isolation: isolate;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
+            animation: rise .9s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 150ms);
+        }
+        @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+        .link::before {
+            content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+            background: radial-gradient(320px circle at var(--mx) var(--my), rgba(196, 161, 64, .22), transparent 60%);
+        }
+        .link:hover, .link:focus-visible { transform: translateY(-3px); border-color: rgba(196, 161, 64, .55); box-shadow: 0 18px 38px -14px rgba(196, 161, 64, .45); }
+        .link:hover::before { opacity: 1; }
+        .link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+        .link .icon {
+            flex: none; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+            font-size: 1.5rem; color: var(--gold-soft); background: rgba(196, 161, 64, .12); border: 1px solid rgba(196, 161, 64, .3);
+        }
+        .link .txt { flex: 1; min-width: 0; }
+        .link b { display: block; font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+        .link small { color: var(--ink-dim); font-size: .88rem; }
+        .link .go { color: var(--gold-soft); transition: transform .4s var(--ease); }
+        .link:hover .go { transform: translateX(6px); }
+
+        /* WhatsApp: destaque verde com brilho, como o .btn da trabalhista */
+        .link.wa {
+            padding: 14px 20px 14px 14px; border: 0;
+            background: linear-gradient(135deg, var(--green), var(--green-deep));
+            box-shadow: 0 10px 30px -8px rgba(37, 211, 102, .55), inset 0 1px 0 rgba(255, 255, 255, .3);
+        }
+        .link.wa::before {
+            opacity: 1; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+            transform: translateX(-120%); transition: transform .8s var(--ease);
+        }
+        .link.wa:hover::before { transform: translateX(120%); }
+        .link.wa:hover { box-shadow: 0 18px 38px -10px rgba(37, 211, 102, .7); }
+        .link.wa small, .link.wa .go { color: rgba(255, 255, 255, .9); }
+        /* Como chegar: foto do escritório no fundo */
+        .link.map { min-height: 130px; align-items: flex-end; background: url(../assets/image/escritorio.jpg) center 30% / cover; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .link.map::after { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(0, 2, 43, .85), rgba(0, 2, 43, .1) 75%); }
+        .link.map small { color: var(--ink); }
+
+        .avatar { flex: none; width: 76px; height: 76px; border-radius: 50%; overflow: hidden; border: 3px solid rgba(255, 255, 255, .85); position: relative; }
+        .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+        footer { margin-top: auto; padding-top: 44px; font-size: .82rem; color: var(--ink-dim); text-align: center; }
+
+        @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+    </style>
+</head>
+
+<body>
+    <div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="grid-lines"></div></div>
+
+    <div class="page">
+        <img class="logo" src="../assets/image/logo-topo-dourado.svg" alt="Alves & Martins Advogados">
+
+        <h1>Clique no link <em>abaixo</em></h1>
+        <p class="sub">e acesse nossos conteúdos</p>
+
+        <main class="links">
+            <a class="link wa" style="--i:0" href="https://api.whatsapp.com/message/BAREVDCBSIVSA1?autoload=1&app_absent=0" target="_blank" rel="noopener">
+                <span class="avatar"><img src="../assets/image/socios-avatar.jpg" alt="Dr. Igor Alves e Dr. Ezequiel M. Martins"></span>
+                <span class="txt"><b>WhatsApp</b><small>Clique no botão e fale conosco</small></span>
+                <i class="fa fa-arrow-right go" aria-hidden="true"></i>
+            </a>
+            <!-- shortcut: busca pelo nome no Maps; trocar pelo link do perfil/endereço exato do escritório -->
+            <a class="link map" style="--i:1" href="https://www.google.com/maps/search/?api=1&query=Alves+%26+Martins+Advocacia" target="_blank" rel="noopener">
+                <span class="icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                <span class="txt"><b>Como chegar</b><small>Veja nosso escritório no Google Maps</small></span>
+                <i class="fa fa-arrow-right go" aria-hidden="true"></i>
+            </a>
+            <a class="link" style="--i:2" href="../">
+                <span class="icon"><i class="fa fa-globe" aria-hidden="true"></i></span>
+                <span class="txt"><b>Nosso Site</b><small>Conheça nossos advogados</small></span>
+                <i class="fa fa-arrow-right go" aria-hidden="true"></i>
+            </a>
+            <!-- TODO: trocar "#" pelo link real do YouTube -->
+            <a class="link" style="--i:3" href="#" target="_blank" rel="noopener">
+                <span class="icon"><i class="fa fa-youtube-play" aria-hidden="true"></i></span>
+                <span class="txt"><b>Youtube</b><small>Acesse nosso canal</small></span>
+                <i class="fa fa-arrow-right go" aria-hidden="true"></i>
+            </a>
+        </main>
+
+        <footer>© <span id="ano">2026</span> Alves & Martins Advogados</footer>
+    </div>
+
+    <script>
+        document.getElementById('ano').textContent = new Date().getFullYear();
+        // brilho dourado que segue o cursor, igual aos cards da trabalhista
+        document.querySelectorAll('.link').forEach(el => el.addEventListener('pointermove', e => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }));
+    </script>
+</body>
+
+</html>
